@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>每日紀錄</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>每日紀錄</h1>
+      <p class="hint">資料僅存在本機瀏覽器，清除瀏覽器資料或換裝置後紀錄會消失。</p>
+    </header>
+
+    <section class="card form-card">
+      <h2>新增 / 編輯紀錄</h2>
+      <p id="form-hint" class="form-hint">選擇日期後可新增或修改該日紀錄</p>
+
+      <div class="form-group">
+        <label for="date-input">日期</label>
+        <input type="date" id="date-input" required>
+      </div>
+
+      <div class="form-group">
+        <label>狀態</label>
+        <div class="status-toggle">
+          <button type="button" id="btn-done" class="status-btn active done">有做</button>
+          <button type="button" id="btn-not-done" class="status-btn not-done">沒做</button>
+        </div>
+      </div>
+
+      <div class="form-group" id="count-group">
+        <label for="count-input">次數</label>
+        <input type="number" id="count-input" min="1" value="1">
+      </div>
+
+      <div class="form-actions">
+        <button type="button" id="save-btn" class="btn-primary">儲存紀錄</button>
+        <button type="button" id="cancel-btn" class="btn-secondary">取消編輯</button>
+      </div>
+    </section>
+
+    <section class="card calendar-card">
+      <div class="calendar-header">
+        <button type="button" id="cal-prev" class="cal-nav-btn" aria-label="上個月">‹</button>
+        <button type="button" id="cal-today" class="cal-title-btn" title="回到本月">2026 年 6 月</button>
+        <button type="button" id="cal-next" class="cal-nav-btn" aria-label="下個月">›</button>
+      </div>
+      <div class="calendar-legend">
+        <span class="legend-item"><span class="legend-dot done"></span>有做</span>
+        <span class="legend-item"><span class="legend-dot not-done"></span>沒做</span>
+        <span class="legend-item"><span class="legend-dot no-record"></span>無紀錄</span>
+      </div>
+      <div id="calendar" class="calendar" role="grid" aria-label="月曆紀錄"></div>
+    </section>
+
+    <section class="card list-card">
+      <div class="list-header">
+        <h2>紀錄列表</h2>
+        <div class="form-group inline">
+          <label for="month-filter">月份篩選</label>
+          <select id="month-filter">
+            <option value="">全部</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="record-list" class="record-list">
+        <p class="empty-msg">尚無紀錄，請在上方新增。</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <details>
+        <summary>如何透過網址分享給他人？</summary>
+        <ol>
+          <li>將 <code>tracker/</code> 資料夾上傳到 GitHub 倉庫</li>
+          <li>進入倉庫 Settings → Pages</li>
+          <li>Source 選擇 <code>main</code> 分支，資料夾選 <code>/tracker</code> 或根目錄</li>
+          <li>儲存後取得網址（例如 <code>https://username.github.io/repo-name/</code>），分享即可</li>
+        </ol>
+        <p>也可將 <code>tracker/</code> 資料夾拖曳至 <a href="https://vercel.com" target="_blank" rel="noopener">Vercel</a> 取得免費網址。</p>
+      </details>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
